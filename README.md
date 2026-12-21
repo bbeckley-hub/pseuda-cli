@@ -4,12 +4,12 @@
 
 [![PyPI](https://img.shields.io/pypi/v/pseuda-cli.svg)](https://pypi.org/project/pseuda-cli/)
 [![Docker Hub](https://img.shields.io/docker/v/bbeckleyhub/pseuda-cli?label=Docker%20Hub&logo=docker)](https://hub.docker.com/r/bbeckleyhub/pseuda-cli)
-[![Data release](https://img.shields.io/badge/data%20release-v1.0.0-blue)](https://github.com/bbeckley-hub/argus-data/releases/tag/pseuda-data-v1.0.0)
+[![Data release](https://img.shields.io/badge/data%20release-v1.1.0-blue)](https://github.com/bbeckley-hub/argus-data/releases/tag/pseuda-data-v1.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 PSEUDA-CLI queries a master table of **59,409** *Pseudomonas aeruginosa* genomes with **43 fields** per genome: Pasteur MLST sequence types, PAst O serotypes, geographic metadata (country, region, continent), clinical super-groups (ICU vs other wards, environmental, lab), isolation source, host, year, sequencing platform, CheckM and BUSCO quality, plus AMR, virulence and plasmid genes joined by accession at query time, directly from your terminal. It exports accession lists, BioSample and BioProject identifiers for direct integration with NCBI `datasets`.
 
-PSEUDA stands for **P**seudomonas **a**eruginosa **U**nified **D**atabase for **A**nalysis. The dataset ships bundled inside every distribution (data release v1.0.0; 6 files, 4.8 MB, gz-compressed). After installation, queries run locally with no downloads, no API keys, and no network access.
+PSEUDA stands for **P**seudomonas **a**eruginosa **U**nified **D**atabase for **A**nalysis. The dataset ships bundled inside every distribution (data release v1.1.0; 13 files, 12.98 MB, with no plain TSV or TXT files). After installation, queries run locally with no downloads, no API keys, and no network access.
 
 ---
 
@@ -17,7 +17,7 @@ PSEUDA stands for **P**seudomonas **a**eruginosa **U**nified **D**atabase for **
 
 | Resource | Package | When to use |
 |---|---|---|
-| [pseuda-db.org](https://pseuda-db.org/) | Web interface | Interactive exploration, one-off queries, verifying a serotype |
+| [argus-db.org/pseuda/](https://argus-db.org/pseuda/) | Web interface | Interactive exploration, one-off queries, verifying a serotype |
 | **PSEUDA-CLI** (this package) | `pip install pseuda-cli` | Repeated queries, scripted pipelines, offline work, pinned data versions |
 
 Both read the same data and return the same numbers. Pick the tool that matches your workflow.
@@ -28,10 +28,10 @@ Both read the same data and return the same numbers. Pick the tool that matches 
 
 - **The full PSEUDA dataset bundled** - 59,409 genomes, 43 columns, gz-compressed, shipped in the wheel and the Docker image; queries run offline
 - **Boolean query layer** - comma = OR within one flag, AND across flags, and a `--not-*` exclusion twin for every filter field
-- **Pseudomonas typing** - Pasteur MLST ST (14,828 genomes typed, 1,482 unique STs) and PAst O serotype (14,902 serotyped) in data v1.0.0; `--st` + `--serotype` combine with AND for combo queries (ST235 + O11 = 876)
+- **Pseudomonas typing** - Pasteur MLST ST (57,089 genomes typed, 3,183 unique STs) and PAst O serotype (55,778 serotyped) in data v1.1.0; `--st` + `--serotype` combine with AND for combo queries (ST235 + O11 = 3,453)
 - **`--crab` acquired-carbapenemase filter** - IMP, VIM, NDM, KPC, GES and OXA-48-like; intrinsic blaOXA-50 and blaOXA-1018 are excluded (see the gene content section for a scope note on GES)
 - **`pseuda init`** - installs or refreshes the data bundle from the [argus-data](https://github.com/bbeckley-hub/argus-data) releases, SHA256-verified, with offline `-f/--from-file` installs
-- **94-check self-test suite** - every golden count recomputed from the local data, 9 sections (tests/pseuda_selftest.sh)
+- **Self-test suite** - covers CLI queries, exports, configuration, debugging, and data installation (tests/pseuda_selftest.sh)
 
 Full changelog: [CHANGELOG.md](CHANGELOG.md)
 
@@ -71,10 +71,10 @@ Verify the installation:
 ```bash
 pseuda --version
 # PSEUDA-CLI v0.1.0 - University of Ghana Medical School, Accra, Ghana
-#  Data version: 1.0.0  (59,409 genomes)
+#  Data version: 1.1.0  (59,409 genomes)
 
 pseuda --st 235 --count
-# Expected: 884
+# Expected: 3,674
 ```
 
 ---
@@ -114,7 +114,7 @@ pseuda --crab --continent Europe --format biosample,bioproject -o crab_europe
 | `--has-st` | Only genomes with a Pasteur ST assigned | `--has-st` |
 | `--has-serotype` | Only genomes with a PAst O serotype assigned | `--has-serotype` |
 
-ST and serotype values accept prefix and case variants (`235`, `ST235`, `o11`, `11` all resolve). Species typing in PSEUDA is the combination: `--st 235 --serotype O11` is the combo query (876 genomes in data v1.0.0).
+ST and serotype values accept prefix and case variants (`235`, `ST235`, `o11`, `11` all resolve). Species typing in PSEUDA is the combination: `--st 235 --serotype O11` is the combo query (3,453 genomes in data v1.1.0).
 
 ### Epidemiological metadata
 
@@ -156,7 +156,7 @@ Gene names are matched against the static gene-annotation tables shipped with th
 Filters combine with **AND**. A comma inside one flag means **OR**:
 
 ```bash
-pseuda --st 235,ST253 --count     # 1,332 (ST235 884 + ST253 448)
+pseuda --st 235,ST253 --count     # 5,524
 ```
 
 Every filter has a `--not-` twin that drops genomes matching ANY listed value:
@@ -164,10 +164,10 @@ Every filter has a `--not-` twin that drops genomes matching ANY listed value:
 ```bash
 pseuda --st 235 --not-amr blaNDM --count
 pseuda --crab --not-continent Europe --count
-pseuda --not-st 235 --count     # 58,525 (total minus ST235)
+pseuda --not-st 235 --count     # 55,735 (total minus ST235)
 ```
 
-The identities hold by construction and the suite recomputes them on your machine: `X + not-X = total`, and `--crab` + `--not-crab` is always 0.
+The identities hold by construction: `X + not-X = total` (59,409 genomes in data v1.1.0), including `--crab` + `--not-crab`.
 
 ### Output formats
 
@@ -201,14 +201,14 @@ pseuda --st 235 --format tsv,accession,biosample -o st235
 
 ## Updating the data
 
-The CLI and the data are versioned independently. The wheel bundles a snapshot at build time; `pseuda init` upgrades the data without touching the code. Data releases are published in the dedicated [argus-data](https://github.com/bbeckley-hub/argus-data) repository under the tag prefix `pseuda-data-` (currently `pseuda-data-v1.0.0`), each carrying the bundle zip and a SHA256 checksum sidecar.
+The CLI and the data are versioned independently. The wheel bundles a snapshot at build time; `pseuda init` upgrades the data without touching the code. Data releases are published in the dedicated [argus-data](https://github.com/bbeckley-hub/argus-data) repository under the tag prefix `pseuda-data-` (currently `pseuda-data-v1.1.0`), each carrying the bundle zip and a SHA256 checksum sidecar.
 
 ```bash
 # Install the latest data release
 pseuda init
 
 # Pin a specific data version for reproducibility
-pseuda init -v 1.0.0
+pseuda init -v 1.1.0
 
 # Install from a local zip (offline, air-gapped HPC) - requires the .sha256 sidecar
 pseuda init -f pseuda-data.zip
@@ -254,37 +254,37 @@ Run it with `pseuda --config query.json`. Any command-line flag overrides the co
 
 ## Examples Gallery
 
-All counts are for data release v1.0.0.
+All counts are for data release v1.1.0.
 
 ### The dominant high-risk clone
 
 ```bash
-pseuda --st 235 --count                       # 884
-pseuda --st 235 --serotype O11 --count        # 876 (ST235-O11 combo)
+pseuda --st 235 --count                       # 3,674
+pseuda --st 235 --serotype O11 --count        # 3,453 (ST235-O11 combo)
 pseuda --st 235 -o st235.txt
 ```
 
 ### Carbapenem resistance
 
 ```bash
-pseuda --crab --count                         # 6,280
-pseuda --crab --continent Europe --count      # 1,938
+pseuda --crab --count                         # 20,498
+pseuda --crab --continent Europe --count      # 4,707
 pseuda --amr blaVIM --count
 ```
 
 ### Serotypes
 
 ```bash
-pseuda --serotype O6 --count                  # 4,093 (most common)
-pseuda --serotype O11 --count                 # 2,795
+pseuda --serotype O6 --count                  # 13,346
+pseuda --serotype O11 --count                 # 13,148
 pseuda --list serotype
 ```
 
 ### Virulence and plasmids
 
 ```bash
-pseuda --vir exoS --count                     # 10,933
-pseuda --plasmid IncP1 --count                # 12
+pseuda --vir exoS --count                     # 30,838
+pseuda --plasmid IncP1 --count                # 56
 ```
 
 ### Geography
@@ -311,7 +311,7 @@ The Docker image bundles the full dataset and a data-aware entrypoint.
 ```bash
 # Count genomes (zero setup, uses bundled data)
 docker run --rm bbeckleyhub/pseuda-cli:0.1.0 --st 235 --count
-# 884
+# Expected with data v1.1.0: 3,674
 
 # Export to the host directory
 docker run --rm -v "$PWD:/work" bbeckleyhub/pseuda-cli:0.1.0 \
@@ -356,32 +356,37 @@ pseuda --crab --count
 
 ## Data Requirements (Development)
 
-If you clone the repository and install in editable mode (`pip install -e .`), the CLI reads from `./data/`. The distributed package bundles the data under `share/pseuda/data/`. The versioned data bundle itself is published in the [argus-data](https://github.com/bbeckley-hub/argus-data) repository, not in this code repository.
+For development, the CLI can read from `./data/` when present. Distributed packages bundle the data under `share/pseuda/data/`. The v1.1.0 data bundle is published in the [argus-data](https://github.com/bbeckley-hub/argus-data) repository and contains 13 files; raw TSV/TXT build inputs are not included in distributions.
 
 ```
 data/
-├── DATA_VERSION                 # Release tag (e.g., 1.0.0)
-├── master/
-│   ├── pseuda_all.tsv.gz        # Master TSV (all typing + metadata)
-│   └── pseuda_manifest.json     # Build manifest (rows, columns, checksums)
+├── DATA_VERSION                 # Release tag (1.1.0)
+├── accessions/
+│   └── accessions.txt.gz
 ├── gene_annotations/
-│   ├── amr_all.tsv.gz           # 84,836 AMR gene rows
-│   ├── vir_all.tsv.gz           # 528,643 virulence gene rows
-│   └── plasmid_all.tsv.gz       # 1,449 plasmid replicon rows
+│   ├── amr_all.tsv.gz           # 273,358 AMR gene rows
+│   ├── amr_gene_freq.tsv.gz
+│   ├── plasmid_all.tsv.gz       # 4,892 plasmid replicon rows
+│   ├── plasmid_gene_freq.tsv.gz
+│   ├── vir_all.tsv.gz           # 1,583,472 virulence gene rows
+│   └── vir_gene_freq.tsv.gz
+├── master/
+│   ├── pseuda_all.tsv.gz        # 59,409 genomes x 43 columns
+│   └── pseuda_manifest.json
+├── metadata/
+│   └── metadata.tsv.gz
 ├── mlst/
-│   └── mlst_all.tsv             # Build input (15,803 genomes)
-├── past/
-│   └── past_all.tsv             # Build input (15,803 genomes)
-└── metadata/
-    └── metadata.tsv             # Build input (59,404 genomes)
+│   └── mlst_all.tsv.gz
+└── past/
+    └── past_all.tsv.gz
 ```
 
-To rebuild the master TSV from the input tables: `python3 scripts/build_master_tsv.py`
+Raw build inputs may be present in a development checkout, but they are excluded from published distributions.
 
 ## Testing
 
 ```bash
-bash tests/pseuda_selftest.sh    # 94 checks in 9 sections, recomputes every golden count
+bash tests/pseuda_selftest.sh    # Run the CLI self-test suite
 ```
 
 The suite pins golden counts to the shipped data release and covers version and UI, golden counts, Boolean identities, all `--list` fields, loud failures and exit codes, export formats, `--config`, `--debug`, and `pseuda init` (from-file install with checksum verification, tampered sidecar refusal, missing sidecar refusal, already-installed detection).
@@ -401,14 +406,14 @@ The suite pins golden counts to the shipped data release and covers version and 
 
 If you use PSEUDA-CLI or the PSEUDA dataset in your research, please cite:
 
-- The PSEUDA data release: [pseuda-data-v1.0.0](https://github.com/bbeckley-hub/argus-data/releases/tag/pseuda-data-v1.0.0), bundle SHA256 `b77a7927f7be10b0b1cb14e8ebc0231f3c45cab93a0d00169def98e9bb722265`, master table SHA256 `fecfa7362c4633e34d6d0cf1e0577722fdae6e0740e4cd92b8807dfe927f575a`.
+- The PSEUDA data release: [pseuda-data-v1.1.0](https://github.com/bbeckley-hub/argus-data/releases/tag/pseuda-data-v1.1.0), bundle SHA256 `f9907904a7080eb8947cc7b8dbbcb675d338789a246e6ed4a83feb14cf670ed7`, master table SHA256 `ee6bdf3e3bb79782fc128c984a745035396d2fd7896e4797e4c1e09c0fddd679`.
 
 ## Part of ARGUS
 
 PSEUDA-CLI is part of the ARGUS initiative, a family of open genomic surveillance tools covering the WHO priority ESKAPE pathogens.
 
 - ARGUS umbrella: https://argus-db.org/
-- PSEUDA web resource: https://pseuda-db.org/
+- PSEUDA web resource: https://argus-db.org/pseuda/
 - Data releases: https://github.com/bbeckley-hub/argus-data (tag prefix `pseuda-data-`)
 - Sibling CLI for *A. baumannii*: https://github.com/bbeckley-hub/abyss-cli
 - Sibling CLI for *S. aureus*: https://github.com/bbeckley-hub/saurus-cli
