@@ -1,0 +1,329 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.90kB done
+#1 DONE 0.0s
+
+#2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 2.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim
+#5 ...
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 3.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 118B done
+#7 DONE 0.1s
+
+#8 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#8 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 0.1s done
+#8 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 0B / 248B 0.2s
+#8 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0B / 1.25MB 0.2s
+#8 ...
+
+#9 [internal] load build context
+#9 transferring context: 15.01MB 0.5s done
+#9 DONE 0.7s
+
+#8 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0B / 29.93MB 0.2s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0B / 12.13MB 0.2s
+#8 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 248B / 248B 0.4s done
+#8 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 1.05MB / 1.25MB 3.3s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 1.05MB / 12.13MB 3.3s
+#8 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 1.25MB / 1.25MB 4.0s done
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 2.10MB / 29.93MB 4.5s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 2.10MB / 12.13MB 4.4s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 3.15MB / 12.13MB 5.7s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 4.19MB / 29.93MB 6.8s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 4.19MB / 12.13MB 6.6s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 5.24MB / 12.13MB 8.1s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 6.29MB / 12.13MB 9.8s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 6.29MB / 29.93MB 10.1s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 7.34MB / 12.13MB 11.9s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 8.39MB / 12.13MB 13.7s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 8.39MB / 29.93MB 14.3s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 9.44MB / 12.13MB 16.7s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 10.49MB / 12.13MB 18.9s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 9.44MB / 29.93MB 19.4s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 11.53MB / 12.13MB 21.0s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 11.53MB / 29.93MB 21.6s
+#8 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 12.13MB / 12.13MB 22.1s done
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 13.63MB / 29.93MB 24.8s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 15.73MB / 29.93MB 28.4s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 17.83MB / 29.93MB 31.4s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 19.92MB / 29.93MB 34.2s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 22.02MB / 29.93MB 36.2s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 24.12MB / 29.93MB 37.8s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 26.21MB / 29.93MB 39.2s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 28.31MB / 29.93MB 40.4s
+#8 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 41.4s done
+#8 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b
+#8 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 1.4s done
+#8 DONE 43.4s
+
+#8 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#8 extracting sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0.1s done
+#8 DONE 43.5s
+
+#8 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#8 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964
+#8 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0.7s done
+#8 DONE 44.2s
+
+#8 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#8 extracting sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 0.0s done
+#8 DONE 44.2s
+
+#10 [builder 2/6] WORKDIR /build
+#10 DONE 0.9s
+
+#11 [stage-1  2/10] RUN apt-get update &&     apt-get install -y --no-install-recommends unzip &&     apt-get clean && rm -rf /var/lib/apt/lists/*
+#11 ...
+
+#12 [builder 3/6] COPY pyproject.toml MANIFEST.in LICENSE README.md pseuda_cli.py ./
+#12 DONE 0.3s
+
+#13 [builder 4/6] COPY data ./data
+#13 DONE 0.3s
+
+#11 [stage-1  2/10] RUN apt-get update &&     apt-get install -y --no-install-recommends unzip &&     apt-get clean && rm -rf /var/lib/apt/lists/*
+#11 ...
+
+#14 [builder 5/6] RUN test -f data/master/pseuda_all.tsv.gz &&     test -f data/DATA_VERSION ||     (echo "ERROR: data files missing from build context. Check .dockerignore." &&      ls -la data/ && exit 1)
+#14 DONE 0.5s
+
+#15 [builder 6/6] RUN pip install --no-cache-dir build &&     python -m build --wheel &&     python -c "import glob, zipfile, sys; w = glob.glob('dist/*.whl')[0]; f = zipfile.ZipFile(w); names = [x for x in f.namelist() if 'share/pseuda/data' in x]; bad = [x for x in names if x.endswith(('.tsv', '.txt'))]; print(f'Data files in wheel: {len(names)}, plain data files: {bad}'); sys.exit(0 if (len(names) == 13 and not bad) else 1)"
+#15 4.089 Collecting build
+#15 4.848   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+#15 5.057 Collecting packaging>=24.0 (from build)
+#15 5.226   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#15 5.384 Collecting pyproject_hooks (from build)
+#15 5.563   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+#15 5.745 Downloading build-1.6.1-py3-none-any.whl (31 kB)
+#15 6.007 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#15 6.491 Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+#15 6.530 Installing collected packages: pyproject_hooks, packaging, build
+#15 6.805 Successfully installed build-1.6.1 packaging-26.4 pyproject_hooks-1.3.3
+#15 6.807 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 7.719 
+#15 7.719 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#15 7.719 [notice] To update, run: pip install --upgrade pip
+#15 8.140 * Creating isolated environment: venv+pip...
+#15 8.161 * Installing packages in isolated environment:
+#15 8.161   - setuptools>=61.0
+#15 8.161   - wheel
+#15 ...
+
+#11 [stage-1  2/10] RUN apt-get update &&     apt-get install -y --no-install-recommends unzip &&     apt-get clean && rm -rf /var/lib/apt/lists/*
+#11 2.659 Hit:1 http://deb.debian.org/debian trixie InRelease
+#11 2.735 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#11 3.152 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#11 3.349 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#11 ...
+
+#15 [builder 6/6] RUN pip install --no-cache-dir build &&     python -m build --wheel &&     python -c "import glob, zipfile, sys; w = glob.glob('dist/*.whl')[0]; f = zipfile.ZipFile(w); names = [x for x in f.namelist() if 'share/pseuda/data' in x]; bad = [x for x in names if x.endswith(('.tsv', '.txt'))]; print(f'Data files in wheel: {len(names)}, plain data files: {bad}'); sys.exit(0 if (len(names) == 13 and not bad) else 1)"
+#15 18.12 * Getting build dependencies for wheel...
+#15 19.69 running egg_info
+#15 19.69 creating pseuda_cli.egg-info
+#15 19.69 writing pseuda_cli.egg-info/PKG-INFO
+#15 19.70 writing dependency_links to pseuda_cli.egg-info/dependency_links.txt
+#15 19.70 writing entry points to pseuda_cli.egg-info/entry_points.txt
+#15 19.70 writing requirements to pseuda_cli.egg-info/requires.txt
+#15 19.70 writing top-level names to pseuda_cli.egg-info/top_level.txt
+#15 19.70 writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+#15 19.72 reading manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+#15 19.72 reading manifest template 'MANIFEST.in'
+#15 19.73 warning: no files found matching '*.py' under directory 'tests'
+#15 19.73 warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+#15 19.73 warning: no previously-included files matching '__pycache__' found anywhere in distribution
+#15 19.73 warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+#15 19.73 adding license file 'LICENSE'
+#15 19.74 writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+#15 19.85 * Installed build dependency versions:
+#15 19.85   - setuptools==84.2.1
+#15 19.85   - wheel==0.48.0
+#15 19.85 * Building wheel...
+#15 20.44 running bdist_wheel
+#15 20.46 running build
+#15 20.46 running build_py
+#15 20.47 creating build/lib
+#15 20.47 copying pseuda_cli.py -> build/lib
+#15 20.47 running egg_info
+#15 20.48 writing pseuda_cli.egg-info/PKG-INFO
+#15 20.48 writing dependency_links to pseuda_cli.egg-info/dependency_links.txt
+#15 20.48 writing entry points to pseuda_cli.egg-info/entry_points.txt
+#15 20.48 writing requirements to pseuda_cli.egg-info/requires.txt
+#15 20.48 writing top-level names to pseuda_cli.egg-info/top_level.txt
+#15 20.49 reading manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+#15 20.49 reading manifest template 'MANIFEST.in'
+#15 20.49 warning: no files found matching '*.py' under directory 'tests'
+#15 20.49 warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+#15 20.50 warning: no previously-included files matching '__pycache__' found anywhere in distribution
+#15 20.50 warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+#15 20.50 adding license file 'LICENSE'
+#15 20.50 writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+#15 20.52 installing to build/bdist.linux-x86_64/wheel
+#15 20.52 running install
+#15 20.55 running install_lib
+#15 20.55 creating build/bdist.linux-x86_64/wheel
+#15 20.55 copying build/lib/pseuda_cli.py -> build/bdist.linux-x86_64/wheel/.
+#15 20.56 running install_data
+#15 20.56 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data
+#15 20.57 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data
+#15 20.57 copying data/DATA_VERSION -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data
+#15 20.57 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/accessions
+#15 20.57 copying data/accessions/accessions.txt.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/accessions
+#15 20.57 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/metadata
+#15 20.57 copying data/metadata/metadata.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/metadata
+#15 20.58 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/mlst
+#15 20.58 copying data/mlst/mlst_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/mlst
+#15 20.58 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/past
+#15 20.58 copying data/past/past_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/past
+#15 20.58 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/master
+#15 20.58 copying data/master/pseuda_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/master
+#15 20.59 copying data/master/pseuda_manifest.json -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/master
+#15 20.59 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.59 copying data/gene_annotations/amr_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.60 copying data/gene_annotations/amr_gene_freq.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.60 copying data/gene_annotations/vir_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.61 copying data/gene_annotations/vir_gene_freq.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.61 copying data/gene_annotations/plasmid_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.61 copying data/gene_annotations/plasmid_gene_freq.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+#15 20.61 running install_egg_info
+#15 20.62 Copying pseuda_cli.egg-info to build/bdist.linux-x86_64/wheel/./pseuda_cli-0.1.0-py3.12.egg-info
+#15 20.63 running install_scripts
+#15 20.63 creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.dist-info/WHEEL
+#15 20.63 creating '/build/dist/.tmp-oj5mjd5l/pseuda_cli-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+#15 20.64 adding 'pseuda_cli.py'
+#15 20.64 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/DATA_VERSION'
+#15 20.65 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/accessions/accessions.txt.gz'
+#15 20.75 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/amr_all.tsv.gz'
+#15 20.75 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/amr_gene_freq.tsv.gz'
+#15 20.75 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/plasmid_all.tsv.gz'
+#15 20.75 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/plasmid_gene_freq.tsv.gz'
+#15 21.14 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/vir_all.tsv.gz'
+#15 21.16 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/vir_gene_freq.tsv.gz'
+#15 21.28 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/master/pseuda_all.tsv.gz'
+#15 21.29 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/master/pseuda_manifest.json'
+#15 21.40 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/metadata/metadata.tsv.gz'
+#15 21.42 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/mlst/mlst_all.tsv.gz'
+#15 21.44 adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/past/past_all.tsv.gz'
+#15 21.44 adding 'pseuda_cli-0.1.0.dist-info/licenses/LICENSE'
+#15 21.44 adding 'pseuda_cli-0.1.0.dist-info/METADATA'
+#15 21.44 adding 'pseuda_cli-0.1.0.dist-info/WHEEL'
+#15 21.44 adding 'pseuda_cli-0.1.0.dist-info/entry_points.txt'
+#15 21.44 adding 'pseuda_cli-0.1.0.dist-info/top_level.txt'
+#15 21.44 adding 'pseuda_cli-0.1.0.dist-info/RECORD'
+#15 21.44 removing build/bdist.linux-x86_64/wheel
+#15 21.60 Successfully built pseuda_cli-0.1.0-py3-none-any.whl
+#15 21.78 Data files in wheel: 13, plain data files: []
+#15 DONE 22.1s
+
+#11 [stage-1  2/10] RUN apt-get update &&     apt-get install -y --no-install-recommends unzip &&     apt-get clean && rm -rf /var/lib/apt/lists/*
+#11 30.51 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#11 30.75 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [332 kB]
+#11 31.55 Fetched 10.1 MB in 30s (339 kB/s)
+#11 31.55 Reading package lists...
+#11 32.70 Reading package lists...
+#11 33.88 Building dependency tree...
+#11 34.20 Reading state information...
+#11 34.89 Suggested packages:
+#11 34.89   zip
+#11 34.98 The following NEW packages will be installed:
+#11 34.98   unzip
+#11 35.45 0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+#11 35.45 Need to get 173 kB of archives.
+#11 35.45 After this operation, 396 kB of additional disk space will be used.
+#11 35.45 Get:1 http://deb.debian.org/debian trixie/main amd64 unzip amd64 6.0-29+deb13u1 [173 kB]
+#11 36.14 debconf: unable to initialize frontend: Dialog
+#11 36.14 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 36.14 debconf: falling back to frontend: Readline
+#11 36.14 debconf: unable to initialize frontend: Readline
+#11 36.14 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+#11 36.14 debconf: falling back to frontend: Teletype
+#11 36.16 debconf: unable to initialize frontend: Teletype
+#11 36.16 debconf: (This frontend requires a controlling tty.)
+#11 36.16 debconf: falling back to frontend: Noninteractive
+#11 37.42 Fetched 173 kB in 1s (199 kB/s)
+#11 37.46 Selecting previously unselected package unzip.
+#11 37.46 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#11 37.47 Preparing to unpack .../unzip_6.0-29+deb13u1_amd64.deb ...
+#11 37.48 Unpacking unzip (6.0-29+deb13u1) ...
+#11 37.60 Setting up unzip (6.0-29+deb13u1) ...
+#11 DONE 37.8s
+
+#16 [stage-1  3/10] COPY --from=builder /build/dist/*.whl /tmp/
+#16 DONE 0.3s
+
+#17 [stage-1  4/10] RUN ls -lh /tmp/*.whl &&     unzip -l /tmp/*.whl | grep -c "share/pseuda/data" &&     pip install --no-cache-dir /tmp/*.whl && rm -f /tmp/*.whl
+#17 0.435 -rw-r--r-- 1 root root 14M Dec 20 19:55 /tmp/pseuda_cli-0.1.0-py3-none-any.whl
+#17 0.444 13
+#17 3.123 Processing /tmp/pseuda_cli-0.1.0-py3-none-any.whl
+#17 6.267 Collecting pandas>=1.5.0 (from pseuda-cli==0.1.0)
+#17 6.933   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#17 9.222 Collecting numpy>=2.0.2 (from pandas>=1.5.0->pseuda-cli==0.1.0)
+#17 9.358   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#17 9.711 Collecting python-dateutil>=2.9.0 (from pandas>=1.5.0->pseuda-cli==0.1.0)
+#17 9.984   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#17 10.45 Collecting tzdata (from python-dateutil>=2.9.0->pandas>=1.5.0->pseuda-cli==0.1.0)
+#17 10.70   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#17 11.01 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#17 35.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 525.1 kB/s eta 0:00:00
+#17 35.26 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#17 55.61    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 778.4 kB/s eta 0:00:00
+#17 55.72 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#17 56.07 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#17 56.73 Installing collected packages: tzdata, numpy, python-dateutil, pandas, pseuda-cli
+#17 78.54 Successfully installed numpy-2.5.5 pandas-3.1.2 pseuda-cli-0.1.0 python-dateutil-4.0.0 tzdata-2026.6
+#17 78.54 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#17 79.32 
+#17 79.32 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#17 79.32 [notice] To update, run: pip install --upgrade pip
+#17 DONE 80.3s
+
+#18 [stage-1  5/10] RUN test -d /usr/local/share/pseuda/data/master &&     test -d /usr/local/share/pseuda/data/gene_annotations &&     test -f /usr/local/share/pseuda/data/DATA_VERSION ||     (echo "Data bundle incomplete - check pyproject.toml data-files entries" && exit 1)
+#18 DONE 0.7s
+
+#19 [stage-1  6/10] RUN test -z "$(find /usr/local/share/pseuda/data -name '*.tsv' -o -name '*.txt')" ||     (echo "GZ-ONLY VIOLATION: plain data file found in bundled data" &&      find /usr/local/share/pseuda/data -name '*.tsv' -o -name '*.txt' && exit 1)
+#19 DONE 0.5s
+
+#20 [stage-1  7/10] RUN pseuda --version | grep -q "Data version: 1.1.0" &&     pseuda --st 235 --count --quiet | grep -Eq '^[0-9,]+$' &&     pseuda --crab --count --quiet | grep -Eq '^[0-9,]+$'
+#20 1.945 🔍  Loading PSEUDA master table...
+#20 3.690 🔍  Loading PSEUDA master table...
+#20 DONE 5.8s
+
+#21 [stage-1  8/10] COPY entrypoint.sh /usr/local/bin/pseuda-entrypoint
+#21 DONE 0.2s
+
+#22 [stage-1  9/10] RUN chmod +x /usr/local/bin/pseuda-entrypoint
+#22 DONE 0.6s
+
+#23 [stage-1 10/10] WORKDIR /work
+#23 DONE 0.2s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 18.5s done
+#24 exporting manifest sha256:24313a8f26afec57aa650c2ae3cc2f01e00eb702f8c0fd92004ed6fbaf6a1062 0.0s done
+#24 exporting config sha256:333db783c75af92f44f89c4c01a738d8109d26e6624abf105e86477ad44e065a 0.0s done
+#24 exporting attestation manifest sha256:47e1cace7f1d0733fcfec6d8fe82153d8c5693ab99093448762f29b588026052
+#24 exporting attestation manifest sha256:47e1cace7f1d0733fcfec6d8fe82153d8c5693ab99093448762f29b588026052 0.1s done
+#24 exporting manifest list sha256:f511ec9fa59b71624afd83fbbe7350c324eadb5feecc82cdbc4031ea513bb53e 0.0s done
+#24 naming to docker.io/bbeckleyhub/pseuda-cli:0.1.0
+#24 naming to docker.io/bbeckleyhub/pseuda-cli:0.1.0 0.0s done
+#24 unpacking to docker.io/bbeckleyhub/pseuda-cli:0.1.0
+#24 unpacking to docker.io/bbeckleyhub/pseuda-cli:0.1.0 5.1s done
+#24 DONE 24.0s

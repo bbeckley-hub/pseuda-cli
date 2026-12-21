@@ -1,0 +1,15 @@
+data/
+pseuda-data/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.zip
+*.sha256
+*.bak*
+/patch_pseuda_docker_v110.py
+test-results/*
+!test-results/*.txt
+!test-results/*.md

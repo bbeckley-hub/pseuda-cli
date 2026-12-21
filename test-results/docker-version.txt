@@ -1,0 +1,2 @@
+PSEUDA-CLI v0.1.0 - University of Ghana Medical School, Accra, Ghana
+ Data version: 1.1.0  (59,409 genomes)  (/usr/local/share/pseuda/data)

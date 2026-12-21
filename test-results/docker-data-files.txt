@@ -1,0 +1,13 @@
+/usr/local/share/pseuda/data/DATA_VERSION
+/usr/local/share/pseuda/data/accessions/accessions.txt.gz
+/usr/local/share/pseuda/data/gene_annotations/amr_all.tsv.gz
+/usr/local/share/pseuda/data/gene_annotations/amr_gene_freq.tsv.gz
+/usr/local/share/pseuda/data/gene_annotations/plasmid_all.tsv.gz
+/usr/local/share/pseuda/data/gene_annotations/plasmid_gene_freq.tsv.gz
+/usr/local/share/pseuda/data/gene_annotations/vir_all.tsv.gz
+/usr/local/share/pseuda/data/gene_annotations/vir_gene_freq.tsv.gz
+/usr/local/share/pseuda/data/master/pseuda_all.tsv.gz
+/usr/local/share/pseuda/data/master/pseuda_manifest.json
+/usr/local/share/pseuda/data/metadata/metadata.tsv.gz
+/usr/local/share/pseuda/data/mlst/mlst_all.tsv.gz
+/usr/local/share/pseuda/data/past/past_all.tsv.gz

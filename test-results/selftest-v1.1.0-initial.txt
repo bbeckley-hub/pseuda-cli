@@ -1,0 +1,200 @@
+
+── 1. Version and UI ─────────────────────────────────────────
+  FAIL  version: exit 0 (exit 1, want 0)
+  FAIL  version: CLI version string (stdout lacks: PSEUDA-CLI v0\.1\.0)
+  FAIL  version: data version (stdout lacks: Data version: 1\.0\.0)
+  FAIL  version: genome count (stdout lacks: 59,409 genomes)
+  FAIL  about: exit 0 (exit 1, want 0)
+  FAIL  about: full meaning present (stdout lacks: Pseudomonas aeruginosa Unified Database for Analysis)
+  FAIL  about: author (stdout lacks: Brown Beckley)
+  FAIL  about: license (stdout lacks: MIT)
+  FAIL  examples: exit 0 (exit 1, want 0)
+  FAIL  examples: gallery title (stdout lacks: Example Queries)
+  FAIL  help: epilog crab-Europe example (stdout lacks: crab --continent Europe)
+  FAIL  examples: gallery has crab count (stdout lacks: pseuda --crab --count)
+  FAIL  help: exit 0 (exit 1, want 0)
+  FAIL  help: serotype flag documented (stdout lacks: \-\-serotype)
+  FAIL  help: quick examples block (stdout lacks: QUICK EXAMPLES)
+  FAIL  bare invocation: exit 0 (exit 1, want 0)
+  FAIL  bare invocation: prints guidance (stdout lacks: QUICK EXAMPLES)
+  FAIL  banner: ASCII art incomplete
+  FAIL  banner: tagline missing full meaning
+  FAIL  footer: shown without --quiet (stderr lacks: pseuda-db\.org)
+  PASS  footer: suppressed with --quiet
+
+── 2. Golden counts (data v1.0.0) ─────────────────────────────────────────
+  FAIL  golden: --st 235 (got '', want '884')
+  FAIL  golden: --st ST235 (prefix normalized) (got '', want '884')
+  FAIL  golden: --serotype O6 (got '', want '4,093')
+  FAIL  golden: --serotype 11 (O normalized) (got '', want '2,795')
+  FAIL  golden: --serotype o11 (case normalized) (got '', want '2,795')
+  FAIL  golden: --continent Europe (got '', want '12,532')
+  FAIL  golden: --has-st (got '', want '14,828')
+  FAIL  golden: --has-serotype (got '', want '14,902')
+  FAIL  golden: ST235 + O11 combo (got '', want '876')
+  FAIL  golden: --crab (got '', want '6,280')
+  FAIL  golden: --crab --continent Europe (got '', want '1,938')
+  FAIL  golden: --vir exoS (got '', want '10,933')
+  FAIL  golden: --plasmid IncP1 (got '', want '12')
+
+── 3. Boolean logic and relational checks ─────────────────────────────────────────
+  FAIL  boolean: ST235 or ST253 (disjoint OR) (got '', want '1,332')
+  FAIL  boolean: --not-st 235 = total - 884 (got '', want '58,525')
+  FAIL  boolean: --not-crab = total - 6,280 (got '', want '53,129')
+tests/pseuda_selftest.sh: line 83: [: : integer expression expected
+  FAIL  boolean: --vir --any >= single gene ( < 10,933)
+tests/pseuda_selftest.sh: line 89: [: : integer expression expected
+  FAIL  boolean: --not-amr <= OR block ( > 1,332)
+tests/pseuda_selftest.sh: line 89: [: : integer expression expected
+  FAIL  qc: --min-completeness narrows ( > )
+tests/pseuda_selftest.sh: line 89: [: : integer expression expected
+  FAIL  qc: --max-contamination narrows ( > )
+
+── 4. --list fields ─────────────────────────────────────────
+  FAIL  list: --list st exits 0 (exit 1, want 0)
+  FAIL  list: --list serotype exits 0 (exit 1, want 0)
+  FAIL  list: --list mlst_status exits 0 (exit 1, want 0)
+  FAIL  list: --list country exits 0 (exit 1, want 0)
+  FAIL  list: --list continent exits 0 (exit 1, want 0)
+  FAIL  list: --list region exits 0 (exit 1, want 0)
+  FAIL  list: --list source exits 0 (exit 1, want 0)
+  FAIL  list: --list host exits 0 (exit 1, want 0)
+  FAIL  list: --list super_group exits 0 (exit 1, want 0)
+  FAIL  list: --list year exits 0 (exit 1, want 0)
+  FAIL  list: --list platform exits 0 (exit 1, want 0)
+  FAIL  list: --list assembly_level exits 0 (exit 1, want 0)
+  FAIL  list: --list refseq_category exits 0 (exit 1, want 0)
+  FAIL  list: st unique count (stdout lacks: 1,482 unique values)
+  FAIL  list: st top row ST235 = 884 (stdout lacks: ^  ST235 +884$)
+  FAIL  list: serotype has O6 (stdout lacks: O6)
+  FAIL  list: continent has Europe (stdout lacks: Europe)
+  FAIL  list: platform has Illumina (stdout lacks: Illumina)
+  PASS  list: unknown field exits 1
+  FAIL  list: unknown field message (stderr lacks: Unknown field)
+
+── 5. Loud failures and exit codes ─────────────────────────────────────────
+  PASS  fail: unknown AMR gene exits 1
+  FAIL  fail: unknown AMR gene message (stderr lacks: Unknown gene)
+  FAIL  fail: message names the gene (stderr lacks: blaVMI)
+  PASS  fail: unknown VIR gene exits 1
+  PASS  fail: unknown plasmid exits 1
+  PASS  fail: unknown format exits 1
+  FAIL  fail: unknown format message (stderr lacks: Unknown format)
+  PASS  fail: missing config exits 1
+head: cannot open 'data/master/pseuda_all.tsv' for reading: No such file or directory
+  FAIL  datadir: typing query on minimal tree (exit 1, want 0)
+  PASS  fail: gene table missing exits 1
+
+── 6. Export formats ─────────────────────────────────────────
+  FAIL  tsv: file written
+tests/pseuda_selftest.sh: line 195: /tmp/tmp.oJhn8HySKX/g_tsv.tsv: No such file or directory
+tests/pseuda_selftest.sh: line 196: /tmp/tmp.oJhn8HySKX/g_tsv.tsv: No such file or directory
+  FAIL  tsv: row count ( lines, want 885)
+head: cannot open '/tmp/tmp.oJhn8HySKX/g_tsv.tsv' for reading: No such file or directory
+  FAIL  tsv: 43 columns
+tests/pseuda_selftest.sh: line 200: /tmp/tmp.oJhn8HySKX/g_csv.csv: No such file or directory
+  FAIL  csv: row count
+  FAIL  json: parse/count ()
+grep: /tmp/tmp.oJhn8HySKX/g_acc.txt: No such file or directory
+  FAIL  accession: line count
+head: cannot open '/tmp/tmp.oJhn8HySKX/g_acc.txt' for reading: No such file or directory
+  FAIL  accession: GCA format
+  FAIL  biosample: non-empty BioSample list
+  FAIL  multi-format: 4 files (got 0)
+  PASS  multi-format: without -o exits 1
+  FAIL  stdout: line count (0)
+
+── 7. --config file ─────────────────────────────────────────
+  FAIL  config: st + count via JSON (got '', want '884')
+  FAIL  config: combo via JSON (got '', want '876')
+  FAIL  config: unknown key warns, query runs (got '', want '884')
+
+── 8. --debug trace ─────────────────────────────────────────
+  FAIL  debug: trace lines present (stderr lacks: \[debug\])
+  FAIL  debug: initial load count (stderr lacks: 59,409 rows)
+
+── 9. pseuda init ─────────────────────────────────────────
+  FAIL  init: bundle not found at ~/argus-data (install checks skipped)
+
+════════════════════════════════════════════════════════════════════════
+  PSEUDA selftest: 9 PASS / 79 FAIL   ✗  FAILURES:
+    - version: exit 0 (exit 1, want 0)
+    - version: CLI version string (stdout lacks: PSEUDA-CLI v0\.1\.0)
+    - version: data version (stdout lacks: Data version: 1\.0\.0)
+    - version: genome count (stdout lacks: 59,409 genomes)
+    - about: exit 0 (exit 1, want 0)
+    - about: full meaning present (stdout lacks: Pseudomonas aeruginosa Unified Database for Analysis)
+    - about: author (stdout lacks: Brown Beckley)
+    - about: license (stdout lacks: MIT)
+    - examples: exit 0 (exit 1, want 0)
+    - examples: gallery title (stdout lacks: Example Queries)
+    - help: epilog crab-Europe example (stdout lacks: crab --continent Europe)
+    - examples: gallery has crab count (stdout lacks: pseuda --crab --count)
+    - help: exit 0 (exit 1, want 0)
+    - help: serotype flag documented (stdout lacks: \-\-serotype)
+    - help: quick examples block (stdout lacks: QUICK EXAMPLES)
+    - bare invocation: exit 0 (exit 1, want 0)
+    - bare invocation: prints guidance (stdout lacks: QUICK EXAMPLES)
+    - banner: ASCII art incomplete
+    - banner: tagline missing full meaning
+    - footer: shown without --quiet (stderr lacks: pseuda-db\.org)
+    - golden: --st 235 (got '', want '884')
+    - golden: --st ST235 (prefix normalized) (got '', want '884')
+    - golden: --serotype O6 (got '', want '4,093')
+    - golden: --serotype 11 (O normalized) (got '', want '2,795')
+    - golden: --serotype o11 (case normalized) (got '', want '2,795')
+    - golden: --continent Europe (got '', want '12,532')
+    - golden: --has-st (got '', want '14,828')
+    - golden: --has-serotype (got '', want '14,902')
+    - golden: ST235 + O11 combo (got '', want '876')
+    - golden: --crab (got '', want '6,280')
+    - golden: --crab --continent Europe (got '', want '1,938')
+    - golden: --vir exoS (got '', want '10,933')
+    - golden: --plasmid IncP1 (got '', want '12')
+    - boolean: ST235 or ST253 (disjoint OR) (got '', want '1,332')
+    - boolean: --not-st 235 = total - 884 (got '', want '58,525')
+    - boolean: --not-crab = total - 6,280 (got '', want '53,129')
+    - boolean: --vir --any >= single gene ( < 10,933)
+    - boolean: --not-amr <= OR block ( > 1,332)
+    - qc: --min-completeness narrows ( > )
+    - qc: --max-contamination narrows ( > )
+    - list: --list st exits 0 (exit 1, want 0)
+    - list: --list serotype exits 0 (exit 1, want 0)
+    - list: --list mlst_status exits 0 (exit 1, want 0)
+    - list: --list country exits 0 (exit 1, want 0)
+    - list: --list continent exits 0 (exit 1, want 0)
+    - list: --list region exits 0 (exit 1, want 0)
+    - list: --list source exits 0 (exit 1, want 0)
+    - list: --list host exits 0 (exit 1, want 0)
+    - list: --list super_group exits 0 (exit 1, want 0)
+    - list: --list year exits 0 (exit 1, want 0)
+    - list: --list platform exits 0 (exit 1, want 0)
+    - list: --list assembly_level exits 0 (exit 1, want 0)
+    - list: --list refseq_category exits 0 (exit 1, want 0)
+    - list: st unique count (stdout lacks: 1,482 unique values)
+    - list: st top row ST235 = 884 (stdout lacks: ^  ST235 +884$)
+    - list: serotype has O6 (stdout lacks: O6)
+    - list: continent has Europe (stdout lacks: Europe)
+    - list: platform has Illumina (stdout lacks: Illumina)
+    - list: unknown field message (stderr lacks: Unknown field)
+    - fail: unknown AMR gene message (stderr lacks: Unknown gene)
+    - fail: message names the gene (stderr lacks: blaVMI)
+    - fail: unknown format message (stderr lacks: Unknown format)
+    - datadir: typing query on minimal tree (exit 1, want 0)
+    - tsv: file written
+    - tsv: row count ( lines, want 885)
+    - tsv: 43 columns
+    - csv: row count
+    - json: parse/count ()
+    - accession: line count
+    - accession: GCA format
+    - biosample: non-empty BioSample list
+    - multi-format: 4 files (got 0)
+    - stdout: line count (0)
+    - config: st + count via JSON (got '', want '884')
+    - config: combo via JSON (got '', want '876')
+    - config: unknown key warns, query runs (got '', want '884')
+    - debug: trace lines present (stderr lacks: \[debug\])
+    - debug: initial load count (stderr lacks: 59,409 rows)
+    - init: bundle not found at ~/argus-data (install checks skipped)
+════════════════════════════════════════════════════════════════════════

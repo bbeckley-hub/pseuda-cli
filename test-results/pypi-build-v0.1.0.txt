@@ -1,0 +1,175 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=61.0
+  - wheel
+* Getting build dependencies for sdist...
+running egg_info
+creating pseuda_cli.egg-info
+writing pseuda_cli.egg-info/PKG-INFO
+writing dependency_links to pseuda_cli.egg-info/dependency_links.txt
+writing entry points to pseuda_cli.egg-info/entry_points.txt
+writing requirements to pseuda_cli.egg-info/requires.txt
+writing top-level names to pseuda_cli.egg-info/top_level.txt
+writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+reading manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.py' under directory 'tests'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building sdist...
+running sdist
+running egg_info
+writing pseuda_cli.egg-info/PKG-INFO
+writing dependency_links to pseuda_cli.egg-info/dependency_links.txt
+writing entry points to pseuda_cli.egg-info/entry_points.txt
+writing requirements to pseuda_cli.egg-info/requires.txt
+writing top-level names to pseuda_cli.egg-info/top_level.txt
+reading manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.py' under directory 'tests'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+running check
+creating pseuda_cli-0.1.0
+creating pseuda_cli-0.1.0/data
+creating pseuda_cli-0.1.0/data/accessions
+creating pseuda_cli-0.1.0/data/gene_annotations
+creating pseuda_cli-0.1.0/data/master
+creating pseuda_cli-0.1.0/data/metadata
+creating pseuda_cli-0.1.0/data/mlst
+creating pseuda_cli-0.1.0/data/past
+creating pseuda_cli-0.1.0/pseuda_cli.egg-info
+copying files to pseuda_cli-0.1.0...
+copying LICENSE -> pseuda_cli-0.1.0
+copying MANIFEST.in -> pseuda_cli-0.1.0
+copying README.md -> pseuda_cli-0.1.0
+copying pseuda_cli.py -> pseuda_cli-0.1.0
+copying pyproject.toml -> pseuda_cli-0.1.0
+copying data/DATA_VERSION -> pseuda_cli-0.1.0/data
+copying data/accessions/accessions.txt.gz -> pseuda_cli-0.1.0/data/accessions
+copying data/gene_annotations/amr_all.tsv.gz -> pseuda_cli-0.1.0/data/gene_annotations
+copying data/gene_annotations/amr_gene_freq.tsv.gz -> pseuda_cli-0.1.0/data/gene_annotations
+copying data/gene_annotations/plasmid_all.tsv.gz -> pseuda_cli-0.1.0/data/gene_annotations
+copying data/gene_annotations/plasmid_gene_freq.tsv.gz -> pseuda_cli-0.1.0/data/gene_annotations
+copying data/gene_annotations/vir_all.tsv.gz -> pseuda_cli-0.1.0/data/gene_annotations
+copying data/gene_annotations/vir_gene_freq.tsv.gz -> pseuda_cli-0.1.0/data/gene_annotations
+copying data/master/pseuda_all.tsv.gz -> pseuda_cli-0.1.0/data/master
+copying data/master/pseuda_manifest.json -> pseuda_cli-0.1.0/data/master
+copying data/metadata/metadata.tsv.gz -> pseuda_cli-0.1.0/data/metadata
+copying data/mlst/mlst_all.tsv.gz -> pseuda_cli-0.1.0/data/mlst
+copying data/past/past_all.tsv.gz -> pseuda_cli-0.1.0/data/past
+copying pseuda_cli.egg-info/PKG-INFO -> pseuda_cli-0.1.0/pseuda_cli.egg-info
+copying pseuda_cli.egg-info/SOURCES.txt -> pseuda_cli-0.1.0/pseuda_cli.egg-info
+copying pseuda_cli.egg-info/dependency_links.txt -> pseuda_cli-0.1.0/pseuda_cli.egg-info
+copying pseuda_cli.egg-info/entry_points.txt -> pseuda_cli-0.1.0/pseuda_cli.egg-info
+copying pseuda_cli.egg-info/requires.txt -> pseuda_cli-0.1.0/pseuda_cli.egg-info
+copying pseuda_cli.egg-info/top_level.txt -> pseuda_cli-0.1.0/pseuda_cli.egg-info
+Writing pseuda_cli-0.1.0/setup.cfg
+Creating tar archive
+removing 'pseuda_cli-0.1.0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=61.0
+  - wheel
+* Getting build dependencies for wheel...
+running egg_info
+writing pseuda_cli.egg-info/PKG-INFO
+writing dependency_links to pseuda_cli.egg-info/dependency_links.txt
+writing entry points to pseuda_cli.egg-info/entry_points.txt
+writing requirements to pseuda_cli.egg-info/requires.txt
+writing top-level names to pseuda_cli.egg-info/top_level.txt
+reading manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.py' under directory 'tests'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib
+copying pseuda_cli.py -> build/lib
+running egg_info
+writing pseuda_cli.egg-info/PKG-INFO
+writing dependency_links to pseuda_cli.egg-info/dependency_links.txt
+writing entry points to pseuda_cli.egg-info/entry_points.txt
+writing requirements to pseuda_cli.egg-info/requires.txt
+writing top-level names to pseuda_cli.egg-info/top_level.txt
+reading manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.py' under directory 'tests'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'pseuda_cli.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+copying build/lib/pseuda_cli.py -> build/bdist.linux-x86_64/wheel/.
+running install_data
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data
+copying data/DATA_VERSION -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/accessions
+copying data/accessions/accessions.txt.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/accessions
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/metadata
+copying data/metadata/metadata.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/metadata
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/mlst
+copying data/mlst/mlst_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/mlst
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/past
+copying data/past/past_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/past
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/master
+copying data/master/pseuda_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/master
+copying data/master/pseuda_manifest.json -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/master
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+copying data/gene_annotations/amr_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+copying data/gene_annotations/amr_gene_freq.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+copying data/gene_annotations/vir_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+copying data/gene_annotations/vir_gene_freq.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+copying data/gene_annotations/plasmid_all.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+copying data/gene_annotations/plasmid_gene_freq.tsv.gz -> build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations
+running install_egg_info
+Copying pseuda_cli.egg-info to build/bdist.linux-x86_64/wheel/./pseuda_cli-0.1.0-py3.13.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/pseuda_cli-0.1.0.dist-info/WHEEL
+creating '/home/brown-beckley/pseuda-cli/dist/.tmp-jn68jx_5/pseuda_cli-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'pseuda_cli.py'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/DATA_VERSION'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/accessions/accessions.txt.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/amr_all.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/amr_gene_freq.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/plasmid_all.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/plasmid_gene_freq.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/vir_all.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/gene_annotations/vir_gene_freq.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/master/pseuda_all.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/master/pseuda_manifest.json'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/metadata/metadata.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/mlst/mlst_all.tsv.gz'
+adding 'pseuda_cli-0.1.0.data/data/share/pseuda/data/past/past_all.tsv.gz'
+adding 'pseuda_cli-0.1.0.dist-info/licenses/LICENSE'
+adding 'pseuda_cli-0.1.0.dist-info/METADATA'
+adding 'pseuda_cli-0.1.0.dist-info/WHEEL'
+adding 'pseuda_cli-0.1.0.dist-info/entry_points.txt'
+adding 'pseuda_cli-0.1.0.dist-info/top_level.txt'
+adding 'pseuda_cli-0.1.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built pseuda_cli-0.1.0.tar.gz and pseuda_cli-0.1.0-py3-none-any.whl
