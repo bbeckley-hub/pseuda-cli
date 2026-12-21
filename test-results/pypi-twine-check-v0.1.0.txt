@@ -1,0 +1,2 @@
+Checking dist/pseuda_cli-0.1.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/pseuda_cli-0.1.0.tar.gz: [32mPASSED[0m
