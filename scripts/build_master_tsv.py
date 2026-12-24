@@ -45,7 +45,7 @@ from datetime import datetime
 from pathlib import Path
 
 # ═══════════════════════════════════════════════════════════════════════
-# MASTER SCHEMA - 43 columns
+# MASTER SCHEMA - 46 columns
 # ═══════════════════════════════════════════════════════════════════════
 MASTER_COLUMNS = [
     # identity
@@ -65,6 +65,8 @@ MASTER_COLUMNS = [
     "busco_fragmented", "busco_missing", "busco_lineage",
     # provenance
     "seq_rel_date", "submitter", "refseq_category", "wgs_project",
+    # SRA raw-read accessions
+    "sra_run", "sra_experiment", "sra_sample",
 ]
 
 # ── column aliases, first match with a non-empty value wins ──
@@ -96,6 +98,9 @@ META_ALIASES = {
     "year":           ["year"],
     "biosample":      ["biosample"],
     "bioproject":     ["bioproject"],
+    "sra_run":        ["sra_run"],
+    "sra_experiment": ["sra_experiment"],
+    "sra_sample":     ["sra_sample"],
     "assembly_level": ["assembly_level"],
     "seq_rel_date":   ["seq_rel_date"],
     "submitter":      ["submitter"],
@@ -340,6 +345,13 @@ def read_tsv_rows(path):
         except StopIteration:
             return [], [], []
         header = [h.replace("\ufeff", "").strip() for h in header]
+        normalized_header = []
+        for name in header:
+            if re.fullmatch(r"sra_run.*?sra_experiment", name.strip()):
+                normalized_header.extend(["sra_run", "sra_experiment"])
+            else:
+                normalized_header.append(name)
+        header = normalized_header
         ncol = len(header)
         rows, ragged = [], []
         for lineno, raw in enumerate(reader, start=2):
@@ -510,6 +522,9 @@ def merge(mlst, past, meta):
             "submitter": d.get("submitter", ""),
             "refseq_category": d.get("refseq_category", ""),
             "wgs_project": d.get("wgs_project", ""),
+            "sra_run": d.get("sra_run", ""),
+            "sra_experiment": d.get("sra_experiment", ""),
+            "sra_sample": d.get("sra_sample", ""),
         })
         if not d:
             no_meta.append(acc)
@@ -545,6 +560,7 @@ def report(rows, mlst, past, meta, mcount, pcount, dcount, no_meta):
     print(f"   Platform coverage:    {pct(sum(1 for r in rows if r['platform']))}")
     print(f"   CheckM coverage:      {pct(sum(1 for r in rows if r['checkm_completeness']))}")
     print(f"   BUSCO coverage:       {pct(sum(1 for r in rows if r['busco_complete']))}")
+    print(f"   SRA coverage:         {pct(sum(1 for r in rows if r['sra_run']))}")
     if no_meta:
         print(f"   ⚠️  {len(no_meta)} typed accessions have NO metadata row "
               f"(kept as typing-only rows):")

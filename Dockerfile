@@ -34,7 +34,7 @@ LABEL org.opencontainers.image.title="pseuda-cli" \
       org.opencontainers.image.authors="Brown Beckley <brownbeckley94@gmail.com>" \
       org.opencontainers.image.source="https://github.com/bbeckley-hub/pseuda-cli" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.version="0.1.0" \
+      org.opencontainers.image.version="0.2.0" \
       org.opencontainers.image.documentation="https://pseuda-db.org"
 
 RUN apt-get update && \
@@ -57,7 +57,7 @@ RUN test -z "$(find /usr/local/share/pseuda/data -name '*.tsv' -o -name '*.txt')
 
 
 
-RUN pseuda --version | grep -q "Data version: 1.1.0" && \
+RUN pseuda --version | grep -q "Data version: 1.2.0" && \
     pseuda --st 235 --count --quiet | grep -Eq '^[0-9,]+$' && \
     pseuda --crab --count --quiet | grep -Eq '^[0-9,]+$'
 

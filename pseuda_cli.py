@@ -30,7 +30,7 @@ import pandas as pd
 if sys.platform != "win32" and hasattr(signal, "SIGPIPE"):
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "Brown Beckley"
 __affiliation__ = "University of Ghana Medical School, Accra, Ghana"
 __license__ = "MIT"
@@ -44,11 +44,13 @@ EXT_MAP = {
     "accession":  ".txt",
     "biosample":  "_biosamples.txt",
     "bioproject": "_bioprojects.txt",
+    "sra":        "_sra_runs.txt",
     "tsv":        ".tsv",
     "csv":        ".csv",
     "json":       ".json",
 }
 VALID_FORMATS = set(EXT_MAP.keys())
+SRA_FORMATS = {"sra", "biosample", "bioproject"}
 
 
 # ---------------------------------------------------------------------------
@@ -508,25 +510,31 @@ def apply_not(df, fname, value, data_dir, debug=False):
 
 def serialize(df, fmt):
     if fmt == "accession":
-        return "\n".join(df["accession"].tolist())
+        return "\n".join(df["accession"].tolist()) + ("\n" if len(df) else "")
     if fmt == "tsv":
         return df.to_csv(sep="\t", index=False)
     if fmt == "csv":
         return df.to_csv(index=False)
     if fmt == "json":
         return df.to_json(orient="records", indent=2, force_ascii=False)
-    if fmt in ("biosample", "bioproject"):
-        col = "biosample" if fmt == "biosample" else "bioproject"
-        if col not in df.columns:
-            return ""
-        seen = set()
-        for val in df[col].dropna():
-            for piece in str(val).split(","):
-                piece = piece.strip()
-                if piece and piece != "NA":
-                    seen.add(piece)
-        return "\n".join(sorted(seen)) + "\n" if seen else ""
+    if fmt in SRA_FORMATS:
+        return _serialize_list(df, fmt)
     raise ValueError(f"Unknown format: {fmt}")
+
+
+def _serialize_list(df, fmt):
+    col = {"sra": "sra_run", "biosample": "biosample", "bioproject": "bioproject"}[fmt]
+    if col not in df.columns:
+        return ""
+    seen = set()
+    for val in df[col].dropna():
+        for piece in str(val).split(","):
+            piece = piece.strip()
+            if piece and piece != "NA":
+                seen.add(piece)
+    if not seen:
+        return ""
+    return "\n".join(sorted(seen)) + "\n"
 
 
 def resolve_output_paths(base_output, formats):
@@ -581,6 +589,11 @@ HELP_EPILOG = f"""
 {CO.CYAN}  Export ST235 bloodstream isolates:{CO.RESET}
     $ pseuda --st 235 --source blood -o st235_blood.txt
 
+{CO.CYAN}  Export SRA raw-read accessions:{CO.RESET}
+    $ pseuda --has-sra --count
+    $ pseuda --st 235 --format sra -o st235_runs
+    $ pseuda --st 235 --format tsv,accession,sra,biosample,bioproject -o st235_results
+
 {CO.CYAN}  Filter by O serotype:{CO.RESET}
     $ pseuda --serotype O11 --count
 
@@ -624,6 +637,14 @@ EXAMPLES_GALLERY = f"""
     {CO.CYAN}$ pseuda --st 235 -o st235.txt{CO.RESET}
     {CO.CYAN}$ pseuda --crab --format tsv,accession -o crab_results{CO.RESET}
     {CO.CYAN}$ pseuda --amr blaVIM --format csv,json,accession -o vim{CO.RESET}
+
+{CO.GOLD}{CO.BOLD}  📥  SRA raw reads{CO.RESET}
+
+    {CO.CYAN}$ pseuda --has-sra --count{CO.RESET}
+    {CO.CYAN}$ pseuda --st 235 --format sra -o st235_runs{CO.RESET}
+    {CO.CYAN}$ pseuda --st 235 --format biosample -o st235_samples{CO.RESET}
+    {CO.CYAN}$ pseuda --st 235 --format bioproject -o st235_projects{CO.RESET}
+    {CO.CYAN}$ pseuda --st 235 --format tsv,accession,sra,biosample -o st235{CO.RESET}
 
 {CO.GOLD}{CO.BOLD}  🧬  Typing filters{CO.RESET}
 
@@ -1169,6 +1190,8 @@ def main(argv=None):
                         help="Only genomes with a Pasteur ST assigned")
     grp_qc.add_argument("--has-serotype", action="store_true",
                         help="Only genomes with a PAst O serotype assigned")
+    grp_qc.add_argument("--has-sra", action="store_true",
+                        help="Only genomes with retrievable SRA raw reads")
 
     grp_bool = parser.add_argument_group(
         "Boolean logic (comma = OR within a flag; --not-* excludes)",
@@ -1189,7 +1212,7 @@ def main(argv=None):
     grp_out = parser.add_argument_group("Output options")
     grp_out.add_argument("--format", "-f", default="accession",
                          help="Output format(s), comma-separated: accession, tsv, csv, json, "
-                              "biosample, bioproject. Default: accession.")
+                              "sra, biosample, bioproject. Default: accession.")
     grp_out.add_argument("--output", "-o", default="stdout",
                          help="Output base path (extension added per format)")
     grp_out.add_argument("--count", action="store_true",
@@ -1251,11 +1274,24 @@ def main(argv=None):
         for k, v in cfg.items():
             key = k.replace("-", "_")
             if hasattr(args, key):
+                if isinstance(v, list) and key in {
+                    "st", "serotype", "country", "continent", "region",
+                    "source", "host", "year", "super_group", "platform",
+                    "amr", "vir", "plasmid", "format",
+                }:
+                    v = ",".join(str(x).strip() for x in v)
                 setattr(args, key, v)
             elif k == "any" and v:
                 args.any = True
             else:
                 log_warn(f"Unknown config key '{k}'")
+        formats = [f.strip().lower() for f in str(args.format).split(",") if f.strip()]
+        for f in formats:
+            if f not in VALID_FORMATS:
+                log_error(f"Unknown format '{f}'. Valid: {', '.join(sorted(VALID_FORMATS))}")
+                sys.exit(1)
+        if not formats:
+            formats = ["accession"]
 
     # Bare invocation: help
     has_filter = any([
@@ -1264,7 +1300,7 @@ def main(argv=None):
         args.year, args.super_group, args.platform,
         args.amr, args.vir, args.plasmid, args.crab,
         args.complete_only, args.min_completeness, args.max_contamination,
-        args.has_st, args.has_serotype,
+        args.has_st, args.has_serotype, args.has_sra,
         any(getattr(args, "not_" + f) for f in (
             "st", "serotype",
             "country", "continent", "region", "source", "host", "year",
@@ -1307,6 +1343,13 @@ def main(argv=None):
     if args.max_contamination:  df = filter_max_contamination(df, args.max_contamination, args.debug)
     if args.has_st:             df = filter_has_st(df, args.debug)
     if args.has_serotype:       df = filter_has_serotype(df, args.debug)
+    if args.has_sra:
+        if "sra_run" not in df.columns:
+            log_warn("Column 'sra_run' not in data - rebuild the master TSV to use --has-sra")
+        else:
+            sra_mask = df["sra_run"].fillna("").astype(str).str.strip()
+            df = df[(sra_mask != "") & (sra_mask != "NA")]
+        debug_step("--has-sra", df, args.debug)
 
     # Boolean NOT (applied last: positive matches, minus exclusions)
     for _f in ("st", "serotype",
@@ -1345,10 +1388,10 @@ def main(argv=None):
         paths = resolve_output_paths(args.output, formats)
         for fmt, path in paths.items():
             content = serialize(df, fmt)
-            if fmt in ("biosample", "bioproject") and not content.strip():
+            if fmt in SRA_FORMATS and not content.strip():
                 log_warn(f"Skipping '{path}' - 0 {fmt} accessions in the selected rows")
                 continue
-            count = len(content.strip().split("\n")) if fmt in ("biosample", "bioproject") else len(df)
+            count = len(content.strip().split("\n")) if fmt in SRA_FORMATS else len(df)
             path.write_text(content)
             log_write(path, count, fmt)
 

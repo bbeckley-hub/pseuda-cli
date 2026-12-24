@@ -13,3 +13,11 @@ __pycache__/
 test-results/*
 !test-results/*.txt
 !test-results/*.md
+patch_pseuda_cli_sra.py
+patch_pseuda_master_sra_columns.py
+st235_results.tsv
+st235_results.txt
+st235_results_bioprojects.txt
+st235_results_biosamples.txt
+st235_results_sra_runs.txt
+dist-0.2.0/

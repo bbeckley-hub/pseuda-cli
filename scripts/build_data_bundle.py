@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ARCHIVE_ROOT = "pseuda-data"
 ZIP_PATH = ROOT / "pseuda-data.zip"
 SHA256_PATH = ROOT / "pseuda-data.zip.sha256"
