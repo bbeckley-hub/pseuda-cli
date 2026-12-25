@@ -3,7 +3,10 @@
 **Command-line access to the PSEUDA *Pseudomonas aeruginosa* genomic surveillance database.**
 
 [![PyPI](https://img.shields.io/pypi/v/pseuda-cli.svg)](https://pypi.org/project/pseuda-cli/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pseuda-cli.svg)](https://pypi.org/project/pseuda-cli/)
 [![Docker Hub](https://img.shields.io/docker/v/bbeckleyhub/pseuda-cli?label=Docker%20Hub&logo=docker)](https://hub.docker.com/r/bbeckleyhub/pseuda-cli)
+[![Docker Pulls](https://img.shields.io/docker/pulls/bbeckleyhub/pseuda-cli?label=docker%20pulls&logo=docker)](https://hub.docker.com/r/bbeckleyhub/pseuda-cli)
+[![Docker Image Size](https://img.shields.io/docker/image-size/bbeckleyhub/pseuda-cli/latest?label=image%20size&logo=docker)](https://hub.docker.com/r/bbeckleyhub/pseuda-cli)
 [![Data release](https://img.shields.io/badge/data%20release-v1.2.0-blue)](https://github.com/bbeckley-hub/argus-data/releases/tag/pseuda-data-v1.2.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
